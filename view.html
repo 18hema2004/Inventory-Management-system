@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>FastAPI Project</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f9;
+                margin: 0;
+                padding: 20px;
+            }
+
+            div {
+                margin: 10px;
+            }
+
+            h1 {
+                text-align: center;
+                background-color: #1e3a5f;
+                color: white;
+                padding: 20px;
+                border-radius: 8px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background-color: white;
+                margin-top: 25px;
+                box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            }
+
+            th, td {
+                border: 1px solid #dce1e7;
+                padding: 12px;
+                text-align: center;
+            }
+
+            th {
+                background-color: #2874a6;
+                color: white;
+            }
+
+            tr:nth-child(even) {
+                background-color: #eef3f8;
+            }
+
+            tr:hover {
+                background-color: #e1edf7;
+            }
+
+            a {
+                color: #2874a6;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+            input[type="submit"] {
+                background-color: #dc3545;
+                color: white;
+                border: none;
+                padding: 7px 13px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+            input[type="submit"]:hover {
+                background-color: #b02a37;
+            }
+        </style>
+            
+    </head>
+    <body>
+        <h1>INVENTORY MANAGEMENT SYSTEM</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product id</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Supplier</th>
+                    <th>Expiry Date</th>
+                    <th colspan="2">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in product %}
+                <tr>
+                    <td>{{p.id}}</td>
+                    <td>{{p.product_name}}</td>
+                    <td>{{p.category}}</td>
+                    <td>{{p.brand}}</td>
+                    <td>{{p.quantity}}</td>
+                    <td>{{p.unit_price}}</td>
+                    <td>{{p.supplier}}</td>
+                    <td>{{p.expiry_date}}</td>
+
+                    <td>
+                        <a href="/edit_product/{{p.id}}">Edit</a>
+                    </td>
+
+                    <td>
+                        <form method="post" action="/delete_product/{{p.id}}"
+                        onsubmit="return confirm('Are you sure to delete this product?')">
+                            <input type="submit" value="Delete">
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </body>
+</html>
